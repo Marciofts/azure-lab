@@ -7,13 +7,14 @@ terraform {
     }
   }
 
-  backend "azurerm" {
+   backend "azurerm" {
     resource_group_name  = "rg-tfstate"
-    storage_account_name = "sttfstate12345" # replace with your real name
+    storage_account_name = "sttfstateXXXXX"
     container_name       = "tfstate"
     key                  = "lab.tfstate"
+    use_oidc             = true
+    use_azuread_auth     = true
   }
-}
 
 provider "azurerm" {
   features {}
